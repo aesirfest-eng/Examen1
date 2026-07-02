@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitalPet | Clínica Veterinaria Especializada en Villanueva, Cortés</title>
+<meta name="description" content="VitalPet es una clínica veterinaria especializada: consulta general, vacunación, desparasitación, cirugía en quirófano equipado y laboratorio clínico propio. Agenda tu cita hoy.">
+<link rel="icon" type="image/webp" href="images/favicon.webp" sizes="700x700">
+
+<!-- Bootstrap 5 CSS (CDN) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /*1.CSS (:root)—diseño VitalPet*/
+  :root{
+    --color-primario: #0E9C94;      /*turquesa clínico*/
+    --color-primario-oscuro: #0A6F69;
+    --color-secundario: #8FD8E8;    /*azul claro*/
+    --color-secundario-suave: #E4F7FA;
+    --color-fondo-body: #DCEEF0;    /*fondo del body*/
+    --color-fondo: #FFFFFF;         /*blanco puro*/
+    --color-texto: #12262A;
+    --color-texto-suave: #5C7278;
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --max-ancho: 1500px;
+    --radio: 16px;
+    --sombra-card: 0 10px 30px rgba(14,156,148,0.12);
+    --sombra-card-hover: 0 22px 40px rgba(14,156,148,0.22);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background-color: var(--color-fondo-body);
+    color: var(--color-texto);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  /*2. LIENZO CENTRALIZADO*/
+  .lienzo{
+    max-width: var(--max-ancho);
+    margin: 0 auto;
+    background-color: var(--color-fondo);
+    box-shadow: 0 0 60px rgba(10,60,60,0.10);
+    overflow: hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family: var(--font-display);
+    color: var(--color-texto);
+    margin: 0;
+  }
+
+  .eyebrow{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-primario);
+  }
+
+  section{ padding: 90px 0; }
+  .bg-suave{ background-color: var(--color-secundario-suave); }
+
+  .btn-primario{
+    background-color: var(--color-primario);
+    border: none;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 999px;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+  }
+  .btn-primario:hover{
+    background-color: var(--color-primario-oscuro);
+    color:#fff;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 24px rgba(14,156,148,0.30);
+  }
+  .btn-outline-vet{
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: transparent;
+    transition: all .25s ease;
+  }
+  .btn-outline-vet:hover{
+    background-color: var(--color-primario);
+    color: #fff;
+  }
+
+  /*3. NAVBAR*/
+  .navbar-vet{
+    padding: 18px 0;
+    background-color: rgba(255,255,255,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(14,156,148,0.10);
+  }
+  .navbar-vet .nav-link{
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-texto) !important;
+    margin: 0 6px;
+    position: relative;
+  }
+  .navbar-vet .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0%; height:2px;
+    background-color: var(--color-primario);
+    transition: width .25s ease;
+  }
+  .navbar-vet .nav-link:hover::after{ width:100%; }
+  .navbar-vet .nav-cta{
+    background-color: var(--color-primario);
+    color:#fff !important;
+    padding: 8px 22px;
+    border-radius: 999px;
+    margin-left: 10px;
+  }
+  .navbar-vet .nav-cta::after{ display:none; }
+
+  /* 4. HERO*/
+  .hero{
+    padding: 70px 0 60px;
+    position: relative;
+  }
+  .hero-pulso{
+    position:absolute;
+    top:0; left:0; width:100%; height:5px;
+    background: linear-gradient(90deg, var(--color-primario), var(--color-secundario), var(--color-primario));
+    background-size: 200% 100%;
+    animation: pulso-mover 6s linear infinite;
+  }
+  @keyframes pulso-mover{
+    0%{ background-position: 0% 0; }
+    100%{ background-position: 200% 0; }
+  }
+  .hero h1{
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.12;
+  }
+  .hero .lead{
+    color: var(--color-texto-suave);
+    font-size: 1.15rem;
+    max-width: 480px;
+  }
+  .hero-img{
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+  }
+
+  /*5. SOBRE NOSOTROS*/
+  .filosofia-img{
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+  }
+  .pilar{   
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom: 18px;
+  }
+  .pilar-icono{
+    flex: 0 0 auto;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-secundario-suave);
+    color: var(--color-primario);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800;
+    font-family: var(--font-display);
+  }
+
+  /*6. CATÁLOGO*/
+  .servicios-flex{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+  .tarjeta-servicio{
+    flex: 1 1 260px;
+    min-height: 420px;
+    background-color: var(--color-fondo);
+    border: 1px solid rgba(14,156,148,0.14);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display:flex;
+    flex-direction: column;
+    box-shadow: var(--sombra-card);
+    transition: transform .35s ease, filter .35s ease;
+    text-decoration:none;
+  }
+  .tarjeta-servicio:hover{
+    transform: translateY(-12px);
+    filter: drop-shadow(0 18px 22px rgba(14,156,148,0.30));
+  }
+  .tarjeta-servicio img{
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+  .tarjeta-servicio .tarjeta-body{
+    padding: 22px;
+    display:flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+  }
+ .tarjeta-servicio h3{
+  font-size: 1.15rem;
+  margin-bottom: 0%;
+  min-height: 0.6em;   
+  line-height: 1.3em;  
+  display: flex;       
+  align-items: center;
+}
+  .tarjeta-servicio p{
+    color: var(--color-texto-suave);
+    font-size: 0.92rem;
+    flex: 1;
+    margin: 0;
+  }
+  .tarjeta-servicio .btn-outline-vet{
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tarjeta-servicio .tarjeta-tag{
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-primario);
+    background: var(--color-secundario-suave);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+/*7. CONTACTO / FORMULARIO */
+  .form-vet label{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  .form-vet .form-control,
+  .form-vet .form-select{
+    border-radius: 10px;
+    border: 1.5px solid rgba(14,156,148,0.22);
+    padding: 12px 14px;
+  }
+  .form-vet .form-control:focus,
+  .form-vet .form-select:focus{
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(14,156,148,0.18);
+  }
+  .contacto-info-item{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom: 22px;
+  }
+  .contacto-icono{
+    flex:0 0 auto;
+    width:46px; height:46px;
+    border-radius: 12px;
+    background-color: var(--color-primario);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem;
+  }
+
+
+    /* 8. FOOTER*/
+
+  footer{
+    background-color: var(--color-texto);
+    color: rgba(255,255,255,0.75);
+    padding: 50px 0 20px;
+  }
+  footer h4{ color:#fff; font-size:1.05rem; margin-bottom:14px; }
+  footer a{
+    color: rgba(255,255,255,0.75);
+    text-decoration:none;
+  }
+  footer a:hover{ color: var(--color-secundario); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.12);
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 0.85rem;
+    text-align:center;
+  }
+
+  @media (max-width: 767px){
+    section{ padding: 60px 0; }
+    .tarjeta-servicio{ height: auto; min-height: 380px; }
+  }
+
+  /* Accesibilidad: foco visible */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lienzo">
+
+
+<!--HEADER-->
+  <header id="inicio">
+    <div class="hero-pulso"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-vet sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+          <img src="img/logo-clinica.webp" alt="Logotipo VitalPet Clínica Veterinaria" width="44" height="44" loading="lazy" style="border-radius:8px;">
+          <span style="font-family:var(--font-display); font-weight:800; font-size:1.1rem; color:var(--color-texto);">VitalPet</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link nav-cta" href="#contacto">Agendar cita</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container hero">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <p class="eyebrow mb-3">Medicina veterinaria especializada</p>
+          <h1>Cuidamos la salud de tu mascota con precisión clínica y calidez humana</h1>
+          <p class="lead my-4">
+            Consulta general, vacunación, desparasitación y cirugía en quirófano equipado, respaldados por
+            nuestro laboratorio clínico propio para diagnósticos rápidos y confiables.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contacto" class="btn-primario">Agenda una consulta</a>
+            <a href="#servicios" class="btn-outline-vet">Ver servicios</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img src="img/equipo medico.webp"
+               alt="Equipo veterinario junto a un golden retriever en consultorio clínico"
+               width="736" height="488" loading="lazy" class="hero-img">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <main>
+
+  <!--SOBRE NOSOTROS-->
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 order-lg-2">
+            <img src="img/Nosotros-equipo.webp"
+                 alt="Equipo médico veterinario trabajando en quirófano de la clínica VitalPet"
+                 width="1054" height="578" loading="lazy" class="filosofia-img">
+          </div>
+          <div class="col-lg-6 order-lg-1">
+            <p class="eyebrow mb-3">Nuestra filosofía</p>
+            <h2 class="mb-4" style="font-size:2rem;">Especialistas en medicina veterinaria, no una tienda de mascotas</h2>
+            <p class="text-secondary mb-4">
+              En VitalPet nacimos para ofrecer atención médica veterinaria rigurosa: un equipo de médicos
+              veterinarios certificados, quirófano propio y laboratorio clínico in situ. Cada diagnóstico
+              se basa en evidencia, no en suposiciones.
+            </p>
+            <div class="pilar">
+              <div class="pilar-icono">1</div>
+              <div>
+                <strong>Diagnóstico basado en evidencia</strong>
+                <p class="text-secondary mb-0">Laboratorio clínico propio para resultados el mismo día.</p>
+              </div>
+            </div>
+            <div class="pilar">
+              <div class="pilar-icono">2</div>
+              <div>
+                <strong>Infraestructura quirúrgica real</strong>
+                <p class="text-secondary mb-0">Quirófano equipado bajo estrictos protocolos de asepsia.</p>
+              </div>
+            </div>
+            <div class="pilar">
+              <div class="pilar-icono">3</div>
+              <div>
+                <strong>Seguimiento médico continuo</strong>
+                <p class="text-secondary mb-0">Historial clínico y control de cada paciente a largo plazo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+<!--CATÁLOGO-->
+    
+    <section id="servicios">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="eyebrow mb-3">Catálogo médico</p>
+          <h2 style="font-size:2.1rem;">Servicios clínicos especializados</h2>
+          <p class="text-secondary mx-auto" style="max-width:560px;">
+            Cuatro líneas de atención médica respaldadas por protocolos clínicos y equipo especializado.
+          </p>
+        </div>
+
+        <div class="servicios-flex">
+
+          <article class="tarjeta-servicio">
+            <img src="img/servicio-consulta.webp"
+                 alt="Consulta general veterinaria con revisión de historial clínico"
+                 width="1024" height="682" loading="lazy">
+            <div class="tarjeta-body">
+              <span class="tarjeta-tag">Medicina general</span>
+              <h3>Consulta General</h3>
+              <p>Examen físico completo, historial clínico y plan de tratamiento personalizado para cada paciente.</p>
+              <a href="#contacto" class="btn-outline-vet text-center">Agendar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <img src="img/servicio-vacunacion.webp"
+                 alt="Aplicación de esquema de vacunación veterinaria"
+                 width="1200" height="801" loading="lazy">
+            <div class="tarjeta-body">
+              <span class="tarjeta-tag">Prevención</span>
+              <h3>Vacunación</h3>
+              <p>Esquemas de vacunación según edad y especie, con carnet de control y recordatorios de refuerzo.</p>
+              <a href="#contacto" class="btn-outline-vet text-center">Agendar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <img src="img/servicio-desparasitacion.webp"
+                 alt="Desparasitación de gato con administración de comprimido"
+                 width="750" height="500" loading="lazy">
+            <div class="tarjeta-body">
+              <span class="tarjeta-tag">Prevención</span>
+              <h3>Desparasitación</h3>
+              <p>Protocolos internos y externos ajustados por peso y edad, con seguimiento clínico programado.</p>
+              <a href="#contacto" class="btn-outline-vet text-center">Agendar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <img src="img/servicio-cirugia-laboratorio.webp"
+                 alt="Procedimiento quirúrgico en quirófano veterinario equipado"
+                 width="1200" height="800 " loading="lazy">
+            <div class="tarjeta-body">
+              <span class="tarjeta-tag">Alta especialidad</span>
+              <h3>Cirugía,Quirófano y Laboratorio</h3>
+              <p>Procedimientos quirúrgicos bajo protocolos,con respaldo de laboratorio propio.</p>
+              <a href="#contacto" class="btn-outline-vet text-center">Agendar</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CONTACTO / CONVERSIÓN (id="contacto")
+         ======================================================= -->
+    <section id="contacto" class="bg-suave">
+      <div class="container">
+        <div class="row gy-5">
+          <div class="col-lg-5">
+            <p class="eyebrow mb-3">Contacto</p>
+            <h2 class="mb-4" style="font-size:2rem;">Agenda la consulta de tu mascota</h2>
+            <p class="text-secondary mb-4">
+              Completa el formulario y nuestro equipo confirmará tu cita en menos de 24 horas.
+            </p>
+
+            <div class="contacto-info-item">
+              <div class="contacto-icono">📍</div>
+              <div>
+                <strong>Dirección</strong>
+                <p class="text-secondary mb-0">Villanueva, Cortés, Honduras</p>
+              </div>
+            </div>
+            <div class="contacto-info-item">
+              <div class="contacto-icono">📞</div>
+              <div>
+                <strong>Teléfono / WhatsApp</strong>
+                <p class="text-secondary mb-0">+504 9475-8706</p>
+              </div>
+            </div>
+            <div class="contacto-info-item">
+              <div class="contacto-icono">🕒</div>
+              <div>
+                <strong>Horario</strong>
+                <p class="text-secondary mb-0">Lunes a sábado, 8:00 am – 6:00 pm</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form class="form-vet bg-white p-4 p-md-5 rounded-4 shadow-sm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nombreTutor" class="form-label">Nombre del tutor(a)</label>
+                  <input type="text" class="form-control" id="nombreTutor" name="nombreTutor" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="telefono" class="form-label">Teléfono</label>
+                  <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="nombreMascota" class="form-label">Nombre de la mascota</label>
+                  <input type="text" class="form-control" id="nombreMascota" name="nombreMascota" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="especie" class="form-label">Especie</label>
+                  <select class="form-select" id="especie" name="especie" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="otro">Otra especie</option>
+                  </select>
+                </div>
+                <div class="col-md-12">
+                  <label for="servicio" class="form-label">Servicio de interés</label>
+                  <select class="form-select" id="servicio" name="servicio" required>
+                    <option value="" selected disabled>Selecciona un servicio</option>
+                    <option value="consulta">Consulta General</option>
+                    <option value="vacunacion">Vacunación</option>
+                    <option value="desparasitacion">Desparasitación</option>
+                    <option value="cirugia">Cirugía, Quirófano y Laboratorio</option>
+                  </select>
+                </div>
+                <div class="col-md-12">
+                  <label for="mensaje" class="form-label">Cuéntanos el motivo de la consulta</label>
+                  <textarea class="form-control" id="mensaje" name="mensaje" rows="4"></textarea>
+                </div>
+                <div class="col-md-12">
+                  <button type="submit" class="btn-primario w-100">Solicitar cita</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  /*FOOTER*/
+
+  <footer>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <img src="img/logo-clinica.webp" alt="Logotipo VitalPet" width="52" height="52" loading="lazy" style="margin-bottom:12px; border-radius:8px;">
+          <p class="mb-0" style="max-width:280px;">Clínica veterinaria especializada en medicina, cirugía y diagnóstico clínico.</p>
+        </div>
+        <div class="col-md-4">
+          <h4>Navegación</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h4>Contacto</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li>Villanueva, Cortés, Honduras</li>
+            <li>+504 9475-8706</li>
+            <li>PatitasAlRescate@vitalpet.hn</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 VitalPet Clínica Veterinaria. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /.lienzo -->
+
+<!-- Bootstrap Bundle JS (incluye Popper, requerido para el acordeón/menú móvil) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Cierra el menú móvil (navbar-collapse) automáticamente al hacer clic en un enlace ancla
+  document.addEventListener('DOMContentLoaded', function () {
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = navMenu.querySelectorAll('.nav-link');
+    const bsCollapse = navMenu ? new bootstrap.Collapse(navMenu, { toggle: false }) : null;
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navMenu.classList.contains('show') && bsCollapse) {
+          bsCollapse.hide();
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
